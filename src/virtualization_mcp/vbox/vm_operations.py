@@ -7,6 +7,7 @@ and VBoxManage command-line tool.
 """
 
 import logging
+import os
 import shutil
 from pathlib import Path
 from typing import Any

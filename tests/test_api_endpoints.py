@@ -39,7 +39,7 @@ def client(tmp_path_factory):
     """FastAPI TestClient with mocked service_manager and authenticated session."""
     auth_file = tmp_path_factory.mktemp("auth") / "auth.json"
     os.environ["VM_AUTH_FILE"] = str(auth_file)
-    os.environ["VM_AUTH_PASSWORD"] = "TestSecurePass123!"
+    os.environ["VM_AUTH_PASSWORD"] = "TestSecurePass123!"  # noqa: S105
     import main as webapp
 
     webapp.service_manager = MagicMock()

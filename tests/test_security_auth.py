@@ -15,8 +15,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "webapp", "back
 def sec_client(tmp_path_factory):
     auth_file = tmp_path_factory.mktemp("sec_auth") / "auth.json"
     os.environ["VM_AUTH_FILE"] = str(auth_file)
-    os.environ["VM_AUTH_PASSWORD"] = "MyUltraSecret99!"
-    os.environ["VM_MCP_TOKEN"] = "mcp-secret-token-xyz"
+    os.environ["VM_AUTH_PASSWORD"] = "MyUltraSecret99!"  # noqa: S105
+    os.environ["VM_MCP_TOKEN"] = "mcp-secret-token-xyz"  # noqa: S105
     import auth as auth_mod
     import main as webapp
 
