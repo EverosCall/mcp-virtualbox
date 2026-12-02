@@ -169,6 +169,7 @@ class VBoxManage:
 
         missing = [vm["uuid"] for vm in vms if vm.get("uuid") and vm["uuid"] not in self._vm_details_cache]
         if missing:
+
             def _fetch(uuid: str) -> tuple[str, dict[str, Any]]:
                 try:
                     return uuid, self.get_vm_info(uuid)

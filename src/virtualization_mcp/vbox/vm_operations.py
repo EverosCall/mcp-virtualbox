@@ -233,7 +233,11 @@ class VMOperations:
                     import json as _json
                     from pathlib import Path as _Path
 
-                    _auth_file = _Path(os.environ.get("XDG_DATA_HOME", _Path.home() / ".local" / "share")) / "virtualization-mcp" / "auth.json"
+                    _auth_file = (
+                        _Path(os.environ.get("XDG_DATA_HOME", _Path.home() / ".local" / "share"))
+                        / "virtualization-mcp"
+                        / "auth.json"
+                    )
                     if _auth_file.exists():
                         vnc_pw = _json.loads(_auth_file.read_text(encoding="utf-8")).get("vnc_password")
                 except Exception:
