@@ -317,10 +317,37 @@ class TestNetworkManagementPortmanteau:
             ("configure_adapter", {"vm_name": "TestVM", "adapter_slot": 0, "network_type": "nat"}),
         ]
 
-        for action, params in test_cases:
-            result = await network_management_tool(action=action, **params)
-            # Should not fail with "action not implemented"
-            assert "not implemented" not in result.get("error", "")
+        with (
+            patch(
+                "virtualization_mcp.tools.portmanteau.network_management.list_hostonly_networks",
+                new_callable=AsyncMock,
+                return_value={"status": "success", "networks": []},
+            ),
+            patch(
+                "virtualization_mcp.tools.portmanteau.network_management.create_hostonly_network",
+                new_callable=AsyncMock,
+                return_value={"status": "success", "network_name": "TestNetwork"},
+            ),
+            patch(
+                "virtualization_mcp.tools.portmanteau.network_management.remove_hostonly_network",
+                new_callable=AsyncMock,
+                return_value={"status": "success"},
+            ),
+            patch(
+                "virtualization_mcp.tools.portmanteau.network_management.list_network_adapters",
+                new_callable=AsyncMock,
+                return_value={"status": "success", "adapters": []},
+            ),
+            patch(
+                "virtualization_mcp.tools.portmanteau.network_management.configure_network_adapter",
+                new_callable=AsyncMock,
+                return_value={"status": "success"},
+            ),
+        ):
+            for action, params in test_cases:
+                result = await network_management_tool(action=action, **params)
+                # Should not fail with "action not implemented"
+                assert "not implemented" not in result.get("error", "")
 
     @pytest.mark.asyncio
     async def test_network_management_error_scenarios(self, network_management_tool):

@@ -7,7 +7,8 @@ Focused tests to reach 80% coverage by testing critical untested modules.
 from pathlib import Path
 
 import pytest
-from conftest import requires_vbox
+
+from tests.conftest import requires_vbox
 
 
 class TestCoreModules:

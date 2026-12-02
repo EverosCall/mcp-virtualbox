@@ -197,8 +197,22 @@ async def iso_download(request: IsoDownloadRequest):
     """Start downloading an ISO to assets/vbox in the background."""
     url = request.url.strip()
     parsed = urlparse(url)
-    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+    if parsed.scheme not in ("http", "https") or not parsed.netloc or not parsed.hostname:
         raise HTTPException(status_code=400, detail="URL must start with http:// or https://")
+
+    import ipaddress
+    import socket
+
+    try:
+        resolved = socket.getaddrinfo(parsed.hostname, None)
+        for _, _, _, _, sockaddr in resolved:
+            ip_obj = ipaddress.ip_address(sockaddr[0])
+            if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_multicast or ip_obj.is_unspecified:
+                raise HTTPException(status_code=400, detail="Downloading from private or local addresses is not allowed")
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=400, detail="Could not resolve ISO download host")
 
     raw_name = request.filename or _derive_filename(url)
     filename = os.path.basename(raw_name.strip())

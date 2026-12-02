@@ -75,15 +75,10 @@ def windows_sandbox_available() -> bool:
     import shutil
     from pathlib import Path
 
-    return bool(
-        shutil.which("WindowsSandbox.exe")
-        or Path(r"C:\Windows\System32\WindowsSandbox.exe").exists()
-    )
+    return bool(shutil.which("WindowsSandbox.exe") or Path(r"C:\Windows\System32\WindowsSandbox.exe").exists())
 
 
-requires_windows_sandbox = pytest.mark.skipif(
-    not windows_sandbox_available(), reason="Windows Sandbox not installed"
-)
+requires_windows_sandbox = pytest.mark.skipif(not windows_sandbox_available(), reason="Windows Sandbox not installed")
 
 
 @pytest.fixture

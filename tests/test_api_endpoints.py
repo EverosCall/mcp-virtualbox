@@ -40,7 +40,13 @@ def client(tmp_path_factory):
     auth_file = tmp_path_factory.mktemp("auth") / "auth.json"
     os.environ["VM_AUTH_FILE"] = str(auth_file)
     os.environ["VM_AUTH_PASSWORD"] = "TestSecurePass123!"  # noqa: S105
+    import importlib
+
+    import auth as auth_mod
     import main as webapp
+
+    importlib.reload(auth_mod)
+    webapp._AUTH_SETTINGS = auth_mod.load_or_init_auth_settings()
 
     webapp.service_manager = MagicMock()
     webapp.service_manager.vm_service = MagicMock()

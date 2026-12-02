@@ -42,9 +42,7 @@ def register_info_tools_tool(mcp: FastMCP) -> None:
         tool_name: Annotated[str | None, Field(description="Tool name (tool_info, tool_schema).")] = None,
         category: Annotated[
             str | None,
-            Field(
-                description="Category filter: vm, network, snapshot, storage, system, discovery, hyperv (list_tools)."
-            ),
+            Field(description="Category filter: vm, network, snapshot, storage, system, discovery (list_tools)."),
         ] = None,
         search: Annotated[str | None, Field(description="Search term (list_tools).")] = None,
     ) -> dict[str, Any]:
@@ -122,7 +120,6 @@ async def _handle_list_tools(category: str | None = None, search: str | None = N
             {"name": "storage_management", "operations": sorted(list(STORAGE_ACTIONS.keys())), "category": "storage"},
             {"name": "system_management", "operations": sorted(list(SYSTEM_ACTIONS.keys())), "category": "system"},
             {"name": "info_tools", "operations": sorted(list(INFO_ACTIONS.keys())), "category": "discovery"},
-            {"name": "hyperv_management", "operations": ["list", "get", "start", "stop"], "category": "hyperv"},
         ]
         items = portmanteau
         if category:
@@ -189,11 +186,6 @@ async def _handle_tool_info(tool_name: str | None = None) -> dict[str, Any]:
             "operations": sorted(list(INFO_ACTIONS.keys())),
             "description": "Runtime tool discovery and help surface",
         },
-        "hyperv_management": {
-            "type": "portmanteau",
-            "operations": ["list", "get", "start", "stop"],
-            "description": "Hyper-V management (Windows only)",
-        },
     }
 
     info = tool_info_map.get(tool_name)
@@ -233,7 +225,7 @@ async def _handle_help() -> dict[str, Any]:
                 "snapshot_management",
                 "storage_management",
                 "system_management",
-                "hyperv_management (Windows)",
+                "info_tools",
             ],
             "documentation": "See docs/ directory for comprehensive guides",
             "quick_start": f"Current TOOL_MODE={settings.TOOL_MODE}. Use production for clean UI or testing/all for legacy individual tools.",

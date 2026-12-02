@@ -269,7 +269,7 @@ Depuis l'onglet **VirtualBox** de l'interface web :
 
 ## Référence des outils MCP
 
-Le serveur expose des outils consolidés (*portmanteau pattern* avec paramètre `operation`) pour garder une interface claire dans les clients IA :
+Le serveur expose des outils consolidés (*portmanteau pattern* avec paramètre `action`) pour garder une interface claire dans les clients IA :
 
 | Outil MCP | Rôle principal |
 | --- | --- |
@@ -278,7 +278,7 @@ Le serveur expose des outils consolidés (*portmanteau pattern* avec paramètre 
 | `network_management` | Gérer les réseaux Host-Only, NAT, ponts et redirections de ports |
 | `storage_management` | Gérer les contrôleurs de stockage, disques virtuels et lecteurs optiques/ISO |
 | `system_management` | Informations hôte VirtualBox, version et types d'OS supportés |
-| `discovery_management` | Découvrir les VMs et l'aide contextuelle |
+| `info_tools` | Découvrir les VMs et l'aide contextuelle |
 | `sandbox_management` | Exécution de code isolée via Docker Sandbox |
 | `virtualization_shutdown` | Arrêt propre du serveur MCP |
 

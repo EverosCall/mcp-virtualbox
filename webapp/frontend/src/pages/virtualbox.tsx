@@ -256,7 +256,9 @@ export default function VirtualBox() {
     }
   };
 
-  const [projectActionLoading, setProjectActionLoading] = useState<string | null>(null);
+  const [projectActionLoading, setProjectActionLoading] = useState<
+    string | null
+  >(null);
 
   const handleProjectAction = async (
     projectName: string,
@@ -272,7 +274,9 @@ export default function VirtualBox() {
       const res = await fetch(endpoint, { method: "POST" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setBackendError(data.detail || `Erreur lors du ${action} du projet ${projectName}`);
+        setBackendError(
+          data.detail || `Erreur lors du ${action} du projet ${projectName}`,
+        );
       } else if (data.ram_warning) {
         setBackendError(data.ram_warning);
       }
@@ -621,7 +625,10 @@ export default function VirtualBox() {
       if (res.ok) {
         const d = await res.json();
         setVmDetailsMap((prev) => ({ ...prev, [vmName]: d }));
-        setVmMeta((prev) => ({ ...prev, [vmName]: d.meta || prev[vmName] || {} }));
+        setVmMeta((prev) => ({
+          ...prev,
+          [vmName]: d.meta || prev[vmName] || {},
+        }));
       }
     } catch {
       /* ignore */
@@ -1030,8 +1037,7 @@ export default function VirtualBox() {
                   : "bg-muted/40 text-muted-foreground hover:text-foreground"
               }`}
             >
-              Non classées (
-              {vms.filter((v) => !assignments[v.name]).length})
+              Non classées ({vms.filter((v) => !assignments[v.name]).length})
             </button>
             {projects.map((proj) => {
               const count = vms.filter(
@@ -1064,50 +1070,55 @@ export default function VirtualBox() {
                 </div>
               );
             })}
-            {selectedProject !== "__all__" && selectedProject !== "__unassigned__" && (
-              <div className="inline-flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => handleProjectAction(selectedProject, "start")}
-                  disabled={projectActionLoading !== null}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg bg-green-500/20 text-green-400 hover:bg-green-500/30 font-medium disabled:opacity-50"
-                >
-                  {projectActionLoading === "start" ? (
-                    <Loader2 className="w-3 h-3 animate-spin" />
-                  ) : (
-                    <Play className="w-3 h-3" />
-                  )}
-                  Démarrer le TP
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleProjectAction(selectedProject, "savestate")}
-                  disabled={projectActionLoading !== null}
-                  title="Sauvegarder l'état de toutes les VMs du TP"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-medium disabled:opacity-50"
-                >
-                  {projectActionLoading === "savestate" ? (
-                    <Loader2 className="w-3 h-3 animate-spin" />
-                  ) : (
-                    <Save className="w-3 h-3" />
-                  )}
-                  Save TP
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleProjectAction(selectedProject, "stop")}
-                  disabled={projectActionLoading !== null}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 font-medium disabled:opacity-50"
-                >
-                  {projectActionLoading === "stop" ? (
-                    <Loader2 className="w-3 h-3 animate-spin" />
-                  ) : (
-                    <Square className="w-3 h-3" />
-                  )}
-                  Arrêter le TP
-                </button>
-              </div>
-            )}
+            {selectedProject !== "__all__" &&
+              selectedProject !== "__unassigned__" && (
+                <div className="inline-flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleProjectAction(selectedProject, "start")
+                    }
+                    disabled={projectActionLoading !== null}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg bg-green-500/20 text-green-400 hover:bg-green-500/30 font-medium disabled:opacity-50"
+                  >
+                    {projectActionLoading === "start" ? (
+                      <Loader2 className="w-3 h-3 animate-spin" />
+                    ) : (
+                      <Play className="w-3 h-3" />
+                    )}
+                    Démarrer le TP
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleProjectAction(selectedProject, "savestate")
+                    }
+                    disabled={projectActionLoading !== null}
+                    title="Sauvegarder l'état de toutes les VMs du TP"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-medium disabled:opacity-50"
+                  >
+                    {projectActionLoading === "savestate" ? (
+                      <Loader2 className="w-3 h-3 animate-spin" />
+                    ) : (
+                      <Save className="w-3 h-3" />
+                    )}
+                    Save TP
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleProjectAction(selectedProject, "stop")}
+                    disabled={projectActionLoading !== null}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 font-medium disabled:opacity-50"
+                  >
+                    {projectActionLoading === "stop" ? (
+                      <Loader2 className="w-3 h-3 animate-spin" />
+                    ) : (
+                      <Square className="w-3 h-3" />
+                    )}
+                    Arrêter le TP
+                  </button>
+                </div>
+              )}
             {showNewProject ? (
               <form
                 onSubmit={(e) => {
@@ -1165,492 +1176,504 @@ export default function VirtualBox() {
                   key={vm.uuid || vm.name}
                   className="p-4 sm:p-6 rounded-xl border border-border bg-card hover:border-primary/30 transition-colors"
                 >
-              {/* Top row: icon, name, state, actions */}
-              <div className="flex flex-wrap items-start sm:items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-3 sm:gap-4 min-w-0">
-                  <div
-                    className={`relative p-3 rounded-xl shrink-0 ${vm.state === "running" ? "bg-green-500/15 text-green-400" : "bg-muted/50 text-muted-foreground"}`}
-                  >
-                    <Monitor className="w-7 h-7" />
-                    {vm.state === "running" && (
-                      <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-500 border-2 border-background rounded-full animate-pulse" />
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                      <h3 className="text-lg sm:text-xl font-bold break-all">{vm.name}</h3>
-                      <span
-                        className={`text-xs px-2.5 py-0.5 rounded-full border font-semibold ${
-                          vm.provider === "hyperv"
-                            ? "bg-blue-500/20 text-blue-400 border-blue-500/30"
-                            : "bg-orange-500/20 text-orange-400 border-orange-500/30"
-                        }`}
+                  {/* Top row: icon, name, state, actions */}
+                  <div className="flex flex-wrap items-start sm:items-center justify-between gap-4">
+                    <div className="flex flex-wrap items-center gap-3 sm:gap-4 min-w-0">
+                      <div
+                        className={`relative p-3 rounded-xl shrink-0 ${vm.state === "running" ? "bg-green-500/15 text-green-400" : "bg-muted/50 text-muted-foreground"}`}
                       >
-                        {vm.provider || "vbox"}
-                      </span>
-                      <span
-                        className={`text-sm px-2.5 py-0.5 rounded-full border font-medium ${
-                          vm.state === "running"
-                            ? "border-green-500/30 bg-green-500/20 text-green-400"
-                            : vm.state === "paused"
-                              ? "border-yellow-500/30 bg-yellow-500/20 text-yellow-400"
-                              : "border-muted-foreground/30 bg-muted/20 text-muted-foreground"
-                        }`}
+                        <Monitor className="w-7 h-7" />
+                        {vm.state === "running" && (
+                          <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-500 border-2 border-background rounded-full animate-pulse" />
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                          <h3 className="text-lg sm:text-xl font-bold break-all">
+                            {vm.name}
+                          </h3>
+                          <span
+                            className={`text-xs px-2.5 py-0.5 rounded-full border font-semibold ${
+                              vm.provider === "hyperv"
+                                ? "bg-blue-500/20 text-blue-400 border-blue-500/30"
+                                : "bg-orange-500/20 text-orange-400 border-orange-500/30"
+                            }`}
+                          >
+                            {vm.provider || "vbox"}
+                          </span>
+                          <span
+                            className={`text-sm px-2.5 py-0.5 rounded-full border font-medium ${
+                              vm.state === "running"
+                                ? "border-green-500/30 bg-green-500/20 text-green-400"
+                                : vm.state === "paused"
+                                  ? "border-yellow-500/30 bg-yellow-500/20 text-yellow-400"
+                                  : "border-muted-foreground/30 bg-muted/20 text-muted-foreground"
+                            }`}
+                          >
+                            {vm.state}
+                          </span>
+                        </div>
+                        <p className="text-sm text-foreground/70 mt-1 font-medium">
+                          {vm.os_type || "Unknown OS"} &bull;{" "}
+                          {vm.memory_mb || "?"}
+                          MB RAM &bull; {vm.cpus || "?"} vCPUs
+                        </p>
+                      </div>
+                      <select
+                        value={assignments[vm.name] || ""}
+                        onChange={(e) =>
+                          assignVmProject(vm.name, e.target.value)
+                        }
+                        title="Classer dans un projet"
+                        className="px-2.5 py-1 text-xs rounded-lg bg-background border border-border text-foreground/80 focus:outline-none focus:border-primary"
                       >
-                        {vm.state}
-                      </span>
+                        <option value="">Non classée</option>
+                        {projects.map((p) => (
+                          <option key={p} value={p}>
+                            {p}
+                          </option>
+                        ))}
+                      </select>
                     </div>
-                    <p className="text-sm text-foreground/70 mt-1 font-medium">
-                      {vm.os_type || "Unknown OS"} &bull; {vm.memory_mb || "?"}
-                      MB RAM &bull; {vm.cpus || "?"} vCPUs
-                    </p>
-                  </div>
-                  <select
-                    value={assignments[vm.name] || ""}
-                    onChange={(e) => assignVmProject(vm.name, e.target.value)}
-                    title="Classer dans un projet"
-                    className="px-2.5 py-1 text-xs rounded-lg bg-background border border-border text-foreground/80 focus:outline-none focus:border-primary"
-                  >
-                    <option value="">Non classée</option>
-                    {projects.map((p) => (
-                      <option key={p} value={p}>
-                        {p}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                {/* Primary actions */}
-                <div className="flex flex-wrap items-center gap-2">
-                  {vm.state === "running" ? (
-                    <>
-                      <button
-                        onClick={() =>
-                          handleAction(vm.name, "pause", vm.provider)
-                        }
-                        disabled={actionId === `${vm.name}pause`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm rounded-lg bg-yellow-500/20 text-yellow-400 hover:bg-yellow-500/30 transition-colors font-medium disabled:opacity-40"
-                      >
-                        {actionId === `${vm.name}pause` ? (
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                        ) : (
-                          <Pause className="w-4 h-4" />
-                        )}{" "}
-                        Pause
-                      </button>
-                      <button
-                        onClick={() =>
-                          handleAction(vm.name, "savestate", vm.provider)
-                        }
-                        disabled={actionId === `${vm.name}savestate`}
-                        title="Sauvegarder l'état (savestate)"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 transition-colors font-medium disabled:opacity-40"
-                      >
-                        {actionId === `${vm.name}savestate` ? (
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                        ) : (
-                          <Save className="w-4 h-4" />
-                        )}{" "}
-                        Save
-                      </button>
-                      <button
-                        onClick={() =>
-                          handleAction(vm.name, "stop", vm.provider)
-                        }
-                        disabled={actionId === `${vm.name}stop`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-colors font-medium disabled:opacity-40"
-                      >
-                        {actionId === `${vm.name}stop` ? (
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                        ) : (
-                          <Square className="w-4 h-4" />
-                        )}{" "}
-                        Stop
-                      </button>
-                    </>
-                  ) : (
-                    <button
-                      onClick={() =>
-                        handleAction(vm.name, "start", vm.provider)
-                      }
-                      disabled={actionId === `${vm.name}start`}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-sm rounded-lg bg-green-500/20 text-green-400 hover:bg-green-500/30 transition-colors font-medium disabled:opacity-40"
-                    >
-                      {actionId === `${vm.name}start` ? (
-                        <Loader2 className="w-4 h-4 animate-spin" />
+                    {/* Primary actions */}
+                    <div className="flex flex-wrap items-center gap-2">
+                      {vm.state === "running" ? (
+                        <>
+                          <button
+                            onClick={() =>
+                              handleAction(vm.name, "pause", vm.provider)
+                            }
+                            disabled={actionId === `${vm.name}pause`}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm rounded-lg bg-yellow-500/20 text-yellow-400 hover:bg-yellow-500/30 transition-colors font-medium disabled:opacity-40"
+                          >
+                            {actionId === `${vm.name}pause` ? (
+                              <Loader2 className="w-4 h-4 animate-spin" />
+                            ) : (
+                              <Pause className="w-4 h-4" />
+                            )}{" "}
+                            Pause
+                          </button>
+                          <button
+                            onClick={() =>
+                              handleAction(vm.name, "savestate", vm.provider)
+                            }
+                            disabled={actionId === `${vm.name}savestate`}
+                            title="Sauvegarder l'état (savestate)"
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 transition-colors font-medium disabled:opacity-40"
+                          >
+                            {actionId === `${vm.name}savestate` ? (
+                              <Loader2 className="w-4 h-4 animate-spin" />
+                            ) : (
+                              <Save className="w-4 h-4" />
+                            )}{" "}
+                            Save
+                          </button>
+                          <button
+                            onClick={() =>
+                              handleAction(vm.name, "stop", vm.provider)
+                            }
+                            disabled={actionId === `${vm.name}stop`}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-colors font-medium disabled:opacity-40"
+                          >
+                            {actionId === `${vm.name}stop` ? (
+                              <Loader2 className="w-4 h-4 animate-spin" />
+                            ) : (
+                              <Square className="w-4 h-4" />
+                            )}{" "}
+                            Stop
+                          </button>
+                        </>
                       ) : (
-                        <Play className="w-4 h-4" />
-                      )}{" "}
-                      Start
-                    </button>
-                  )}
-                </div>
-              </div>
-              {/* Bottom bar: secondary actions */}
-              <div className="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-border/40">
-                <button
-                  type="button"
-                  onClick={() => toggleSnapshots(vm.name)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg transition-colors font-medium ${
-                    expandedSnapshots.has(vm.name)
-                      ? "bg-primary/20 text-primary"
-                      : "bg-white/5 text-muted-foreground hover:bg-white/15 hover:text-white"
-                  }`}
-                >
-                  <RotateCcw className="w-3.5 h-3.5" /> Points de sauvegarde
-                  {snapshots[vm.name]?.length > 0 && (
-                    <span className="px-1.5 py-0.5 rounded-full bg-primary/20 text-primary text-[10px] font-bold">
-                      {snapshots[vm.name].length}
-                    </span>
-                  )}
-                </button>
-                {vm.provider === "virtualbox" && (
-                  <button
-                    type="button"
-                    onClick={() => toggleVmDetails(vm.name)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg transition-colors font-medium ${
-                      expandedDetails.has(vm.name)
-                        ? "bg-blue-500/20 text-blue-400"
-                        : "bg-white/5 text-muted-foreground hover:bg-white/15 hover:text-white"
-                    }`}
-                  >
-                    Infos & Accès
-                  </button>
-                )}
-                {vm.provider === "virtualbox" && (
-                  <button
-                    onClick={() => openAttachModal(vm.name)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg bg-white/5 text-muted-foreground hover:bg-white/15 hover:text-white transition-colors font-medium"
-                  >
-                    <Disc className="w-3.5 h-3.5" /> Attach ISO
-                  </button>
-                )}
-                <a
-                  href={`/vm/${encodeURIComponent(vm.name)}/console`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg bg-white/5 text-muted-foreground hover:bg-white/15 hover:text-white transition-colors font-medium"
-                >
-                  <Monitor className="w-3.5 h-3.5" /> Console
-                </a>
-                {vm.provider === "virtualbox" && (
-                  <button
-                    onClick={() => {
-                      setShowNetworkConfig(vm.name);
-                      fetchNetworkConfig(vm.name);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg bg-white/5 text-muted-foreground hover:bg-white/15 hover:text-white transition-colors font-medium"
-                  >
-                    Network
-                  </button>
-                )}
-                {vm.state === "running" && (
-                  <button
-                    onClick={async () => {
-                      await fetch(
-                        `${API_BASE}/api/v1/vms/${encodeURIComponent(vm.name)}/vrde`,
-                        {
-                          method: "POST",
-                          headers: { "Content-Type": "application/json" },
-                          body: JSON.stringify({ enabled: true }),
-                        },
-                      );
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg bg-white/5 text-muted-foreground hover:bg-white/15 hover:text-white transition-colors font-medium"
-                  >
-                    VRDP
-                  </button>
-                )}
-                <button
-                  onClick={() => {
-                    setShowUnattended(vm.name);
-                    setUnattendedDevTools({
-                      python: true,
-                      git: true,
-                      node: true,
-                      vscode: true,
-                      uv: true,
-                    });
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg bg-white/5 text-muted-foreground hover:bg-white/15 hover:text-white transition-colors font-medium"
-                >
-                  Autoinstall
-                </button>
-                <div className="flex-1" />
-                {vm.state !== "running" && (
-                  <button
-                    onClick={async () => {
-                      if (!window.confirm(`Delete VM "${vm.name}"?`)) return;
-                      setActionId(`${vm.name}delete`);
-                      try {
-                        await fetch(
-                          `${API_BASE}/api/v1/vms/${encodeURIComponent(vm.name)}`,
-                          { method: "DELETE" },
-                        );
-                        setTimeout(fetchVMs, 1000);
-                      } catch {}
-                      setActionId(null);
-                    }}
-                    disabled={actionId === `${vm.name}delete`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/25 transition-colors font-medium disabled:opacity-40"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" /> Delete
-                  </button>
-                )}
-              </div>
-              {/* Intuitive Snapshots Panel */}
-              {expandedSnapshots.has(vm.name) && (
-                <div className="mt-3 pt-3 border-t border-border/40 space-y-3">
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      createNamedSnapshot(vm.name);
-                    }}
-                    className="flex flex-wrap items-center gap-2 p-3 rounded-lg bg-muted/20 border border-border/40"
-                  >
-                    <input
-                      type="text"
-                      value={snapNameInput[vm.name] || ""}
-                      onChange={(e) =>
-                        setSnapNameInput((prev) => ({
-                          ...prev,
-                          [vm.name]: e.target.value,
-                        }))
-                      }
-                      placeholder="Nom du point de sauvegarde (ex: Avant config IPFire)..."
-                      className="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-lg bg-background border border-input"
-                    />
-                    <input
-                      type="text"
-                      value={snapDescInput[vm.name] || ""}
-                      onChange={(e) =>
-                        setSnapDescInput((prev) => ({
-                          ...prev,
-                          [vm.name]: e.target.value,
-                        }))
-                      }
-                      placeholder="Note optionnelle..."
-                      className="w-full sm:w-44 px-2.5 py-1.5 text-xs rounded-lg bg-background border border-input"
-                    />
-                    <button
-                      type="submit"
-                      disabled={actionId === `${vm.name}snapshot`}
-                      className="px-3 py-1.5 text-xs rounded-lg bg-primary text-primary-foreground font-medium disabled:opacity-50"
-                    >
-                      {actionId === `${vm.name}snapshot`
-                        ? "Sauvegarde..."
-                        : "Sauvegarder maintenant"}
-                    </button>
-                  </form>
-                  {snapshots[vm.name]?.length > 0 ? (
-                    <div className="space-y-2">
-                      {snapshots[vm.name].map((snap: any, i: number) => (
-                        <div
-                          key={i}
-                          className="flex items-center justify-between gap-2 py-2 px-3 rounded-lg bg-black/20 border border-border/40"
+                        <button
+                          onClick={() =>
+                            handleAction(vm.name, "start", vm.provider)
+                          }
+                          disabled={actionId === `${vm.name}start`}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 text-sm rounded-lg bg-green-500/20 text-green-400 hover:bg-green-500/30 transition-colors font-medium disabled:opacity-40"
                         >
-                          <div className="min-w-0 flex-1">
-                            <p className="text-sm font-medium truncate">{snap.name}</p>
-                            {snap.description && (
-                              <p className="text-xs text-muted-foreground truncate">
-                                {snap.description}
-                              </p>
-                            )}
-                          </div>
-                          <div className="flex gap-2 shrink-0">
-                            <button
-                              type="button"
-                              onClick={async () => {
-                                if (
-                                  !window.confirm(
-                                    `Restaurer "${vm.name}" à l'état "${snap.name}" ?`,
-                                  )
-                                )
-                                  return;
-                                await fetch(
-                                  `${API_BASE}/api/v1/vms/${encodeURIComponent(vm.name)}/restore`,
-                                  {
-                                    method: "POST",
-                                    headers: {
-                                      "Content-Type": "application/json",
-                                    },
-                                    body: JSON.stringify({
-                                      snapshot_name: snap.name,
-                                    }),
-                                  },
-                                );
-                                fetchSnapshots(vm.name);
-                              }}
-                              className="px-3 py-1 text-xs rounded-md bg-yellow-500/20 text-yellow-400 hover:bg-yellow-500/30 transition-colors font-medium"
-                            >
-                              Restaurer
-                            </button>
-                            <button
-                              type="button"
-                              onClick={async () => {
-                                await fetch(
-                                  `${API_BASE}/api/v1/vms/${encodeURIComponent(vm.name)}/delete-snapshot`,
-                                  {
-                                    method: "POST",
-                                    headers: {
-                                      "Content-Type": "application/json",
-                                    },
-                                    body: JSON.stringify({
-                                      snapshot_name: snap.name,
-                                    }),
-                                  },
-                                );
-                                fetchSnapshots(vm.name);
-                              }}
-                              className="px-3 py-1 text-xs rounded-md bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-colors font-medium"
-                            >
-                              Supprimer
-                            </button>
-                          </div>
-                        </div>
-                      ))}
+                          {actionId === `${vm.name}start` ? (
+                            <Loader2 className="w-4 h-4 animate-spin" />
+                          ) : (
+                            <Play className="w-4 h-4" />
+                          )}{" "}
+                          Start
+                        </button>
+                      )}
                     </div>
-                  ) : (
-                    <p className="text-xs text-muted-foreground px-1">
-                      Aucun point de sauvegarde pour cette VM. Créez-en un ci-dessus avant toute modification risquée.
-                    </p>
-                  )}
-                </div>
-              )}
-              {/* VM Info & Access Panel (Network, Ports, SSH, Credentials) */}
-              {expandedDetails.has(vm.name) && (
-                <div className="mt-3 pt-3 border-t border-border/40 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                  <div className="p-3 rounded-lg bg-black/20 border border-border/40 space-y-1.5">
-                    <p className="font-semibold text-foreground/90">Réseau</p>
-                    {(vmDetailsMap[vm.name]?.nics || []).length > 0 ? (
-                      vmDetailsMap[vm.name].nics.map((n: any) => (
-                        <div key={n.slot} className="text-muted-foreground">
-                          <span className="text-foreground/80 font-medium">
-                            NIC {n.slot}:
-                          </span>{" "}
-                          {n.mode}
-                          {n.target ? ` (${n.target})` : ""} —{" "}
-                          <span className="font-mono">{n.mac}</span>
-                        </div>
-                      ))
-                    ) : (
-                      <p className="text-muted-foreground">Chargement...</p>
-                    )}
-                    {vmDetailsMap[vm.name]?.guest_ip && (
-                      <p className="text-emerald-400 font-mono">
-                        IP détectée : {vmDetailsMap[vm.name].guest_ip}
-                      </p>
-                    )}
                   </div>
-                  <div className="p-3 rounded-lg bg-black/20 border border-border/40 space-y-1.5">
-                    <p className="font-semibold text-foreground/90">
-                      Ports & Console
-                    </p>
-                    <p className="text-muted-foreground">
-                      VRDE / VNC :{" "}
-                      <span className="text-foreground font-mono">
-                        {vmDetailsMap[vm.name]?.vrde
-                          ? `Actif (port ${vmDetailsMap[vm.name].vrde_port})`
-                          : "Désactivé"}
-                      </span>
-                    </p>
-                    <p className="text-muted-foreground">
-                      Mot de passe VNC :{" "}
-                      <span className="text-foreground font-mono">
-                        {vmDetailsMap[vm.name]?.vnc_password || "virtualbox"}
-                      </span>
-                    </p>
-                    <p className="text-muted-foreground">
-                      OS :{" "}
-                      <span className="text-foreground/80">
-                        {vmDetailsMap[vm.name]?.os_type || vm.os_type}
-                      </span>
-                    </p>
-                  </div>
-                  <div className="p-3 rounded-lg bg-black/20 border border-border/40 space-y-2">
-                    <p className="font-semibold text-foreground/90">
-                      SSH & Identifiants / Notes
-                    </p>
-                    <div className="grid grid-cols-3 gap-1.5">
-                      <input
-                        type="text"
-                        value={vmMeta[vm.name]?.ssh_host ?? ""}
-                        onChange={(e) =>
-                          setVmMeta((prev) => ({
-                            ...prev,
-                            [vm.name]: {
-                              ...(prev[vm.name] || {}),
-                              ssh_host: e.target.value,
-                            },
-                          }))
-                        }
-                        placeholder="IP / Host SSH"
-                        className="col-span-2 min-w-0 px-2 py-1 rounded bg-background border border-input"
-                      />
-                      <input
-                        type="number"
-                        value={vmMeta[vm.name]?.ssh_port ?? 22}
-                        onChange={(e) =>
-                          setVmMeta((prev) => ({
-                            ...prev,
-                            [vm.name]: {
-                              ...(prev[vm.name] || {}),
-                              ssh_port: Number(e.target.value),
-                            },
-                          }))
-                        }
-                        placeholder="22"
-                        className="min-w-0 px-2 py-1 rounded bg-background border border-input"
-                      />
-                    </div>
-                    <div className="flex flex-wrap sm:flex-nowrap gap-1.5">
-                      <input
-                        type="text"
-                        value={vmMeta[vm.name]?.ssh_user ?? "root"}
-                        onChange={(e) =>
-                          setVmMeta((prev) => ({
-                            ...prev,
-                            [vm.name]: {
-                              ...(prev[vm.name] || {}),
-                              ssh_user: e.target.value,
-                            },
-                          }))
-                        }
-                        placeholder="User SSH"
-                        className="w-20 shrink-0 px-2 py-1 rounded bg-background border border-input"
-                      />
-                      <input
-                        type="text"
-                        value={vmMeta[vm.name]?.notes ?? ""}
-                        onChange={(e) =>
-                          setVmMeta((prev) => ({
-                            ...prev,
-                            [vm.name]: {
-                              ...(prev[vm.name] || {}),
-                              notes: e.target.value,
-                            },
-                          }))
-                        }
-                        placeholder="Mdp / notes (ex: root / changeme)"
-                        className="flex-1 min-w-0 px-2 py-1 rounded bg-background border border-input"
-                      />
+                  {/* Bottom bar: secondary actions */}
+                  <div className="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-border/40">
+                    <button
+                      type="button"
+                      onClick={() => toggleSnapshots(vm.name)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg transition-colors font-medium ${
+                        expandedSnapshots.has(vm.name)
+                          ? "bg-primary/20 text-primary"
+                          : "bg-white/5 text-muted-foreground hover:bg-white/15 hover:text-white"
+                      }`}
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" /> Points de sauvegarde
+                      {snapshots[vm.name]?.length > 0 && (
+                        <span className="px-1.5 py-0.5 rounded-full bg-primary/20 text-primary text-[10px] font-bold">
+                          {snapshots[vm.name].length}
+                        </span>
+                      )}
+                    </button>
+                    {vm.provider === "virtualbox" && (
                       <button
                         type="button"
-                        onClick={() => saveVmMeta(vm.name)}
-                        className="shrink-0 px-2.5 py-1 rounded bg-primary text-primary-foreground font-medium"
+                        onClick={() => toggleVmDetails(vm.name)}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg transition-colors font-medium ${
+                          expandedDetails.has(vm.name)
+                            ? "bg-blue-500/20 text-blue-400"
+                            : "bg-white/5 text-muted-foreground hover:bg-white/15 hover:text-white"
+                        }`}
                       >
-                        OK
+                        Infos & Accès
                       </button>
-                    </div>
+                    )}
+                    {vm.provider === "virtualbox" && (
+                      <button
+                        onClick={() => openAttachModal(vm.name)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg bg-white/5 text-muted-foreground hover:bg-white/15 hover:text-white transition-colors font-medium"
+                      >
+                        <Disc className="w-3.5 h-3.5" /> Attach ISO
+                      </button>
+                    )}
+                    <a
+                      href={`/vm/${encodeURIComponent(vm.name)}/console`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg bg-white/5 text-muted-foreground hover:bg-white/15 hover:text-white transition-colors font-medium"
+                    >
+                      <Monitor className="w-3.5 h-3.5" /> Console
+                    </a>
+                    {vm.provider === "virtualbox" && (
+                      <button
+                        onClick={() => {
+                          setShowNetworkConfig(vm.name);
+                          fetchNetworkConfig(vm.name);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg bg-white/5 text-muted-foreground hover:bg-white/15 hover:text-white transition-colors font-medium"
+                      >
+                        Network
+                      </button>
+                    )}
+                    {vm.state === "running" && (
+                      <button
+                        onClick={async () => {
+                          await fetch(
+                            `${API_BASE}/api/v1/vms/${encodeURIComponent(vm.name)}/vrde`,
+                            {
+                              method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({ enabled: true }),
+                            },
+                          );
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg bg-white/5 text-muted-foreground hover:bg-white/15 hover:text-white transition-colors font-medium"
+                      >
+                        VRDP
+                      </button>
+                    )}
+                    <button
+                      onClick={() => {
+                        setShowUnattended(vm.name);
+                        setUnattendedDevTools({
+                          python: true,
+                          git: true,
+                          node: true,
+                          vscode: true,
+                          uv: true,
+                        });
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg bg-white/5 text-muted-foreground hover:bg-white/15 hover:text-white transition-colors font-medium"
+                    >
+                      Autoinstall
+                    </button>
+                    <div className="flex-1" />
+                    {vm.state !== "running" && (
+                      <button
+                        onClick={async () => {
+                          if (!window.confirm(`Delete VM "${vm.name}"?`))
+                            return;
+                          setActionId(`${vm.name}delete`);
+                          try {
+                            await fetch(
+                              `${API_BASE}/api/v1/vms/${encodeURIComponent(vm.name)}`,
+                              { method: "DELETE" },
+                            );
+                            setTimeout(fetchVMs, 1000);
+                          } catch {}
+                          setActionId(null);
+                        }}
+                        disabled={actionId === `${vm.name}delete`}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/25 transition-colors font-medium disabled:opacity-40"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> Delete
+                      </button>
+                    )}
                   </div>
+                  {/* Intuitive Snapshots Panel */}
+                  {expandedSnapshots.has(vm.name) && (
+                    <div className="mt-3 pt-3 border-t border-border/40 space-y-3">
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          createNamedSnapshot(vm.name);
+                        }}
+                        className="flex flex-wrap items-center gap-2 p-3 rounded-lg bg-muted/20 border border-border/40"
+                      >
+                        <input
+                          type="text"
+                          value={snapNameInput[vm.name] || ""}
+                          onChange={(e) =>
+                            setSnapNameInput((prev) => ({
+                              ...prev,
+                              [vm.name]: e.target.value,
+                            }))
+                          }
+                          placeholder="Nom du point de sauvegarde (ex: Avant config IPFire)..."
+                          className="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-lg bg-background border border-input"
+                        />
+                        <input
+                          type="text"
+                          value={snapDescInput[vm.name] || ""}
+                          onChange={(e) =>
+                            setSnapDescInput((prev) => ({
+                              ...prev,
+                              [vm.name]: e.target.value,
+                            }))
+                          }
+                          placeholder="Note optionnelle..."
+                          className="w-full sm:w-44 px-2.5 py-1.5 text-xs rounded-lg bg-background border border-input"
+                        />
+                        <button
+                          type="submit"
+                          disabled={actionId === `${vm.name}snapshot`}
+                          className="px-3 py-1.5 text-xs rounded-lg bg-primary text-primary-foreground font-medium disabled:opacity-50"
+                        >
+                          {actionId === `${vm.name}snapshot`
+                            ? "Sauvegarde..."
+                            : "Sauvegarder maintenant"}
+                        </button>
+                      </form>
+                      {snapshots[vm.name]?.length > 0 ? (
+                        <div className="space-y-2">
+                          {snapshots[vm.name].map((snap: any, i: number) => (
+                            <div
+                              key={i}
+                              className="flex items-center justify-between gap-2 py-2 px-3 rounded-lg bg-black/20 border border-border/40"
+                            >
+                              <div className="min-w-0 flex-1">
+                                <p className="text-sm font-medium truncate">
+                                  {snap.name}
+                                </p>
+                                {snap.description && (
+                                  <p className="text-xs text-muted-foreground truncate">
+                                    {snap.description}
+                                  </p>
+                                )}
+                              </div>
+                              <div className="flex gap-2 shrink-0">
+                                <button
+                                  type="button"
+                                  onClick={async () => {
+                                    if (
+                                      !window.confirm(
+                                        `Restaurer "${vm.name}" à l'état "${snap.name}" ?`,
+                                      )
+                                    )
+                                      return;
+                                    await fetch(
+                                      `${API_BASE}/api/v1/vms/${encodeURIComponent(vm.name)}/restore`,
+                                      {
+                                        method: "POST",
+                                        headers: {
+                                          "Content-Type": "application/json",
+                                        },
+                                        body: JSON.stringify({
+                                          snapshot_name: snap.name,
+                                        }),
+                                      },
+                                    );
+                                    fetchSnapshots(vm.name);
+                                  }}
+                                  className="px-3 py-1 text-xs rounded-md bg-yellow-500/20 text-yellow-400 hover:bg-yellow-500/30 transition-colors font-medium"
+                                >
+                                  Restaurer
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={async () => {
+                                    await fetch(
+                                      `${API_BASE}/api/v1/vms/${encodeURIComponent(vm.name)}/delete-snapshot`,
+                                      {
+                                        method: "POST",
+                                        headers: {
+                                          "Content-Type": "application/json",
+                                        },
+                                        body: JSON.stringify({
+                                          snapshot_name: snap.name,
+                                        }),
+                                      },
+                                    );
+                                    fetchSnapshots(vm.name);
+                                  }}
+                                  className="px-3 py-1 text-xs rounded-md bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-colors font-medium"
+                                >
+                                  Supprimer
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-xs text-muted-foreground px-1">
+                          Aucun point de sauvegarde pour cette VM. Créez-en un
+                          ci-dessus avant toute modification risquée.
+                        </p>
+                      )}
+                    </div>
+                  )}
+                  {/* VM Info & Access Panel (Network, Ports, SSH, Credentials) */}
+                  {expandedDetails.has(vm.name) && (
+                    <div className="mt-3 pt-3 border-t border-border/40 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                      <div className="p-3 rounded-lg bg-black/20 border border-border/40 space-y-1.5">
+                        <p className="font-semibold text-foreground/90">
+                          Réseau
+                        </p>
+                        {(vmDetailsMap[vm.name]?.nics || []).length > 0 ? (
+                          vmDetailsMap[vm.name].nics.map((n: any) => (
+                            <div key={n.slot} className="text-muted-foreground">
+                              <span className="text-foreground/80 font-medium">
+                                NIC {n.slot}:
+                              </span>{" "}
+                              {n.mode}
+                              {n.target ? ` (${n.target})` : ""} —{" "}
+                              <span className="font-mono">{n.mac}</span>
+                            </div>
+                          ))
+                        ) : (
+                          <p className="text-muted-foreground">Chargement...</p>
+                        )}
+                        {vmDetailsMap[vm.name]?.guest_ip && (
+                          <p className="text-emerald-400 font-mono">
+                            IP détectée : {vmDetailsMap[vm.name].guest_ip}
+                          </p>
+                        )}
+                      </div>
+                      <div className="p-3 rounded-lg bg-black/20 border border-border/40 space-y-1.5">
+                        <p className="font-semibold text-foreground/90">
+                          Ports & Console
+                        </p>
+                        <p className="text-muted-foreground">
+                          VRDE / VNC :{" "}
+                          <span className="text-foreground font-mono">
+                            {vmDetailsMap[vm.name]?.vrde
+                              ? `Actif (port ${vmDetailsMap[vm.name].vrde_port})`
+                              : "Désactivé"}
+                          </span>
+                        </p>
+                        <p className="text-muted-foreground">
+                          Mot de passe VNC :{" "}
+                          <span className="text-foreground font-mono">
+                            {vmDetailsMap[vm.name]?.vnc_password ||
+                              "virtualbox"}
+                          </span>
+                        </p>
+                        <p className="text-muted-foreground">
+                          OS :{" "}
+                          <span className="text-foreground/80">
+                            {vmDetailsMap[vm.name]?.os_type || vm.os_type}
+                          </span>
+                        </p>
+                      </div>
+                      <div className="p-3 rounded-lg bg-black/20 border border-border/40 space-y-2">
+                        <p className="font-semibold text-foreground/90">
+                          SSH & Identifiants / Notes
+                        </p>
+                        <div className="grid grid-cols-3 gap-1.5">
+                          <input
+                            type="text"
+                            value={vmMeta[vm.name]?.ssh_host ?? ""}
+                            onChange={(e) =>
+                              setVmMeta((prev) => ({
+                                ...prev,
+                                [vm.name]: {
+                                  ...(prev[vm.name] || {}),
+                                  ssh_host: e.target.value,
+                                },
+                              }))
+                            }
+                            placeholder="IP / Host SSH"
+                            className="col-span-2 min-w-0 px-2 py-1 rounded bg-background border border-input"
+                          />
+                          <input
+                            type="number"
+                            value={vmMeta[vm.name]?.ssh_port ?? 22}
+                            onChange={(e) =>
+                              setVmMeta((prev) => ({
+                                ...prev,
+                                [vm.name]: {
+                                  ...(prev[vm.name] || {}),
+                                  ssh_port: Number(e.target.value),
+                                },
+                              }))
+                            }
+                            placeholder="22"
+                            className="min-w-0 px-2 py-1 rounded bg-background border border-input"
+                          />
+                        </div>
+                        <div className="flex flex-wrap sm:flex-nowrap gap-1.5">
+                          <input
+                            type="text"
+                            value={vmMeta[vm.name]?.ssh_user ?? "root"}
+                            onChange={(e) =>
+                              setVmMeta((prev) => ({
+                                ...prev,
+                                [vm.name]: {
+                                  ...(prev[vm.name] || {}),
+                                  ssh_user: e.target.value,
+                                },
+                              }))
+                            }
+                            placeholder="User SSH"
+                            className="w-20 shrink-0 px-2 py-1 rounded bg-background border border-input"
+                          />
+                          <input
+                            type="text"
+                            value={vmMeta[vm.name]?.notes ?? ""}
+                            onChange={(e) =>
+                              setVmMeta((prev) => ({
+                                ...prev,
+                                [vm.name]: {
+                                  ...(prev[vm.name] || {}),
+                                  notes: e.target.value,
+                                },
+                              }))
+                            }
+                            placeholder="Mdp / notes (ex: root / changeme)"
+                            className="flex-1 min-w-0 px-2 py-1 rounded bg-background border border-input"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => saveVmMeta(vm.name)}
+                            className="shrink-0 px-2.5 py-1 rounded bg-primary text-primary-foreground font-medium"
+                          >
+                            OK
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          ))}
-          {vms.length === 0 && !loading && (
-            <div className="text-center py-12 border border-dashed border-border rounded-xl">
-              <p className="text-muted-foreground">
-                No VirtualBox VMs detected.
-              </p>
-            </div>
-          )}
+              ))}
+            {vms.length === 0 && !loading && (
+              <div className="text-center py-12 border border-dashed border-border rounded-xl">
+                <p className="text-muted-foreground">
+                  No VirtualBox VMs detected.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -1768,7 +1791,9 @@ export default function VirtualBox() {
                   <option value="Ubuntu_64">Ubuntu (64-bit)</option>
                   <option value="Debian_64">Debian (64-bit)</option>
                   <option value="Linux_64">Other Linux (64-bit)</option>
-                  <option value="Windows2022_64">Windows 2022/2025 (64-bit)</option>
+                  <option value="Windows2022_64">
+                    Windows 2022/2025 (64-bit)
+                  </option>
                   <option value="Windows11_64">Windows 11 (64-bit)</option>
                   <option value="Windows10_64">Windows 10 (64-bit)</option>
                   <option value="Windows7_64">Windows 7 (64-bit)</option>

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "virtualization-mcp"
 version = "1.7.0"
-description = "Manage VirtualBox and Hyper-V VMs: snapshots, networking, storage, sandboxes, Windows Sandbox"
+description = "Manage Oracle VirtualBox VMs: lifecycle, snapshots, networking, storage, ISOs, and hybrid SSH/noVNC console"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }

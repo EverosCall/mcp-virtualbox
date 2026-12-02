@@ -55,9 +55,15 @@ export default function VmConsole() {
   const navigate = useNavigate();
   const [vmState, setVmState] = useState<string>("unknown");
   const [osType, setOsType] = useState<string>("");
-  const [consoleMode, setConsoleMode] = useState<"auto" | "ssh" | "vnc">("auto");
+  const [consoleMode, setConsoleMode] = useState<"auto" | "ssh" | "vnc">(
+    "auto",
+  );
   const [sshAvailable, setSshAvailable] = useState<boolean>(false);
-  const [sshInfo, setSshInfo] = useState<{ host?: string; port?: number; user?: string }>({});
+  const [sshInfo, setSshInfo] = useState<{
+    host?: string;
+    port?: number;
+    user?: string;
+  }>({});
   const [sshOutput, setSshOutput] = useState<string>("");
   const [sshConnected, setSshConnected] = useState<boolean>(false);
   const sshWsRef = useRef<WebSocket | null>(null);
@@ -75,9 +81,7 @@ export default function VmConsole() {
   const [clipText, setClipText] = useState("");
   const [keyboardLayout, setKeyboardLayout] = useState<"azerty" | "qwerty">(
     () =>
-      localStorage.getItem("vm-console-kbd") === "qwerty"
-        ? "qwerty"
-        : "azerty",
+      localStorage.getItem("vm-console-kbd") === "qwerty" ? "qwerty" : "azerty",
   );
   const keyboardLayoutRef = useRef<"azerty" | "qwerty">(keyboardLayout);
   useEffect(() => {
@@ -178,7 +182,8 @@ export default function VmConsole() {
           ) {
             const [unshifted, shifted] = US_SCANCODE_KEYSYMS[code];
             const isUpper =
-              shiftHeldRef.current !== Boolean(capslock && code.startsWith("Key"));
+              shiftHeldRef.current !==
+              Boolean(capslock && code.startsWith("Key"));
             mappedKeysym = isUpper ? shifted : unshifted;
           }
           origOnKey(mappedKeysym, code, down, numlock, capslock);
@@ -320,7 +325,9 @@ export default function VmConsole() {
         if (res.status === 409) {
           setNeedsRestartForVrde(true);
         }
-        setError(err.detail || `Failed to enable Remote Desktop (${res.status})`);
+        setError(
+          err.detail || `Failed to enable Remote Desktop (${res.status})`,
+        );
       }
     } catch (e: any) {
       setError(e?.message || "Failed to enable Remote Desktop");
@@ -437,7 +444,9 @@ export default function VmConsole() {
               title="Basculer entre SSH et VNC"
             >
               <Terminal className="w-3.5 h-3.5" />{" "}
-              {activeMode === "ssh" ? "Mode: SSH (voir VNC)" : "Mode: VNC (passer SSH)"}
+              {activeMode === "ssh"
+                ? "Mode: SSH (voir VNC)"
+                : "Mode: VNC (passer SSH)"}
             </button>
           )}
           {!vrde && isRunning && (
@@ -455,7 +464,9 @@ export default function VmConsole() {
               ) : (
                 <Wifi className="w-3.5 h-3.5" />
               )}
-              {needsRestartForVrde ? "Redémarrer avec console VNC" : "Enable Remote Desktop"}
+              {needsRestartForVrde
+                ? "Redémarrer avec console VNC"
+                : "Enable Remote Desktop"}
             </button>
           )}
           {vncConnected && (
@@ -489,7 +500,9 @@ export default function VmConsole() {
                 title="Basculer le mappage clavier (AZERTY pour Windows/Debian FR, QWERTY pour Zeroshell)"
               >
                 <Keyboard className="w-3.5 h-3.5" />{" "}
-                {keyboardLayout === "azerty" ? "Clavier: AZERTY" : "Clavier: QWERTY"}
+                {keyboardLayout === "azerty"
+                  ? "Clavier: AZERTY"
+                  : "Clavier: QWERTY"}
               </button>
               <button
                 type="button"
@@ -534,9 +547,7 @@ export default function VmConsole() {
             </button>
           )}
         </div>
-
       </div>
-
 
       {showClipboard && (
         <div className="px-6 py-3 border-b border-white/10 bg-zinc-900 flex items-center gap-2">
@@ -679,7 +690,6 @@ export default function VmConsole() {
           className={`absolute inset-0 w-full h-full ${vncConnected ? "opacity-100" : "opacity-0 pointer-events-none"}`}
         />
       </div>
-
     </div>
   );
 }

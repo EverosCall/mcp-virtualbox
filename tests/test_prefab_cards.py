@@ -3,8 +3,8 @@
 from unittest.mock import MagicMock, patch
 
 import pytest
-from conftest import requires_vbox
 
+from tests.conftest import requires_vbox
 from virtualization_mcp.services.cloud_init import create_cloud_init_iso, generate_cloud_init_config
 from virtualization_mcp.tools.ui.prefab_tools import (
     show_hypervisor_health_card,

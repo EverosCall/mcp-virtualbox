@@ -1,7 +1,7 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
-import Layout from "./Layout";
 import { API_BASE } from "./api/config";
+import Layout from "./Layout";
 import Login from "./pages/login";
 
 const ApiDocs = lazy(() => import("./pages/api-docs"));
@@ -59,7 +59,9 @@ function App() {
   }
 
   if (!authenticated) {
-    return <Login clientIp={clientIp} onSuccess={() => setAuthenticated(true)} />;
+    return (
+      <Login clientIp={clientIp} onSuccess={() => setAuthenticated(true)} />
+    );
   }
 
   return (

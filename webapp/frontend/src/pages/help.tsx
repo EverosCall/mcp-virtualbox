@@ -44,7 +44,7 @@ const tabs = [
               {
                 step: "4",
                 title: "Explore the pages",
-                desc: "Use the sidebar: VirtualBox, VMware (vmrun), Hackintosh lab, Windows Sandbox, Tools Console, AI Chat, Apps Hub, Settings.",
+                desc: "Use the sidebar: Dashboard, VirtualBox, Tools Console, API Docs, System Logs, Help & Docs, Settings.",
               },
             ].map((item) => (
               <div
@@ -70,16 +70,8 @@ const tabs = [
           <div className="grid md:grid-cols-2 gap-3">
             {[
               {
-                label: "Windows 11 Pro/Enterprise/Education",
-                note: "Required for Hyper-V and Windows Sandbox",
-              },
-              {
                 label: "VirtualBox 7+",
                 note: "Required for VirtualBox page. VBoxManage must be on PATH.",
-              },
-              {
-                label: "VMware Workstation Pro (free)",
-                note: "Optional, for VMware page. Provides vmrun.exe. Best for macOS slow-tests.",
               },
               {
                 label: "Python 3.12+",

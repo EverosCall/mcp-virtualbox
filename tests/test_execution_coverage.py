@@ -8,7 +8,8 @@ from pathlib import Path
 from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
-from conftest import requires_vbox
+
+from tests.conftest import requires_vbox
 
 
 # Test VM Tools Execution

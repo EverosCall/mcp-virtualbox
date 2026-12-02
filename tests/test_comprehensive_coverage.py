@@ -5,7 +5,8 @@ This test file focuses on testing currently uncovered modules, especially portma
 """
 
 import pytest
-from conftest import requires_vbox
+
+from tests.conftest import requires_vbox
 
 
 # Test Config Module

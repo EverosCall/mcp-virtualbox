@@ -5822,6 +5822,12 @@ async def vm_vnc_websocket(websocket: WebSocket, name: str):
         return
 
     await websocket.accept()
+    try:
+        _validate_vm_name(name)
+    except HTTPException:
+        await websocket.send_text("ERROR: Invalid VM name")
+        await websocket.close()
+        return
     vbox = _vbox_exe()
     port = 5900
     vrde_on = False
@@ -5876,7 +5882,15 @@ async def vm_vnc_websocket(websocket: WebSocket, name: str):
             except Exception as e:
                 logger.debug(f"VNC writer close best-effort failed: {e}")
 
-    await asyncio.gather(ws_to_tcp(), tcp_to_ws())
+    ws_task = asyncio.create_task(ws_to_tcp())
+    tcp_task = asyncio.create_task(tcp_to_ws())
+    done, pending = await asyncio.wait({ws_task, tcp_task}, return_when=asyncio.FIRST_COMPLETED)
+    for task in pending:
+        task.cancel()
+    try:
+        await websocket.close()
+    except Exception:
+        pass
 
 
 # Project routes are mounted from webapp.backend.app.routers.projects

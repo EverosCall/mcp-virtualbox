@@ -114,8 +114,6 @@ async def show_hypervisor_health_card() -> dict[str, Any]:
                 },
                 "virtualization_providers": {
                     "VirtualBox": "Active",
-                    "Hyper-V": "Supported",
-                    "Windows Sandbox": "Available",
                 },
                 "total_vms": len(vms),
                 "vm_list": [vm.get("name") if isinstance(vm, dict) else str(vm) for vm in vms[:10]],

@@ -436,7 +436,7 @@ export default function Dashboard() {
         ) : (
           <p className="text-muted-foreground text-sm">
             {data
-              ? "No VMs found. Create one in the VirtualBox or Hyper-V section."
+              ? "No VMs found. Create one in the VirtualBox section."
               : "Loading..."}
           </p>
         )}

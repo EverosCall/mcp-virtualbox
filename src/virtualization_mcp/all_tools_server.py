@@ -84,7 +84,7 @@ async def virtualization_shutdown(
         import time
 
         time.sleep(0.5)
-        sys.exit(0)
+        os._exit(0)
 
     threading.Thread(target=_exit, daemon=True).start()
     return {"success": True, "message": f"virtualization-mcp shutting down: {reason}", "reason": reason}
@@ -99,16 +99,6 @@ def start_mcp_server(host: str | None = None, port: int | None = None) -> FastMC
     if host is not None or port is not None:
         logger.debug("start_mcp_server: host=%r port=%r ignored (stdio transport)", host, port)
     return mcp
-
-
-# Hyper-V plugin (Windows only)
-if sys.platform == "win32":
-    try:
-        from virtualization_mcp.plugins import initialize_plugins  # noqa: F401
-
-        logger.info("Hyper-V plugin available")
-    except ImportError as e:
-        logger.debug(f"Hyper-V plugin not available: {e}")
 
 
 def main() -> int:
@@ -161,14 +151,17 @@ def main() -> int:
                 allow_headers=["*"],
             )
 
+            from starlette.responses import JSONResponse
             from starlette.routing import Route
 
-            async def health():
-                return {"status": "ok", "server": settings.APP_NAME}
+            async def health(_request):
+                return JSONResponse({"status": "ok", "server": settings.APP_NAME})
 
             app.router.routes.append(Route("/health", health))
 
-            mcp.run(transport="http", host=args.host, port=args.port)
+            import uvicorn
+
+            uvicorn.run(app, host=args.host, port=args.port)
         else:
             mcp.run(transport="stdio")
         return 0
