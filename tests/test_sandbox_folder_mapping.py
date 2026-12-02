@@ -20,7 +20,7 @@ def test_mapped_folder_validation():
     with tempfile.TemporaryDirectory() as tmpdir:
         # Valid folder
         folder = MappedFolder(host_path=tmpdir)
-        assert folder.host_path == str(Path(tmpdir).resolve())
+        assert Path(folder.host_path).resolve() == Path(tmpdir).resolve()
         assert folder.read_only is False
         assert folder.sandbox_path == ""
 

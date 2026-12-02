@@ -294,6 +294,10 @@ async def test_windows_sandbox_terminate_unknown():
 async def test_sandbox_management_win_status():
     with (
         patch(
+            "virtualization_mcp.tools.portmanteau.sandbox_management.WindowsSandboxHelper.__init__",
+            return_value=None,
+        ),
+        patch(
             "virtualization_mcp.tools.portmanteau.sandbox_management.WindowsSandboxHelper.is_sandbox_running",
             return_value=False,
         ),

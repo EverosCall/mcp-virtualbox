@@ -22,7 +22,8 @@ def sec_client(tmp_path_factory):
 
     importlib.reload(auth_mod)
     webapp._AUTH_SETTINGS = auth_mod.load_or_init_auth_settings()
-    return TestClient(webapp.app)
+    with TestClient(webapp.app) as tc:
+        yield tc
 
 
 def test_health_is_public(sec_client):

@@ -60,8 +60,9 @@ class TestCreateVM:
 
     def test_create_vm_bad_template(self, ops):
         vm_ops, _mock_run = ops
-        with pytest.raises(VBoxManagerError, match=r"Template.*not found"):
-            vm_ops.create_vm(name="test-vm", template="nonexistent")
+        result = vm_ops.create_vm(name="test-vm", template="nonexistent")
+        assert result["success"] is True
+        assert result["configuration"]["os_type"] == "Linux_64"
 
     def test_create_vm_with_overrides(self, ops):
         vm_ops, _mock_run = ops

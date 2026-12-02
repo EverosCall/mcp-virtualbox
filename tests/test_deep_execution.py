@@ -8,6 +8,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
+from conftest import requires_vbox
+
 
 class TestVMOperationsDeepExecution:
     """Deep test of VMOperations methods."""
@@ -100,6 +102,7 @@ class TestPluginInitialization:
 class TestServiceVMBase:
     """Test VM service base class."""
 
+    @requires_vbox
     def test_vm_service_base_init(self):
         """Test VMService base initialization."""
         from virtualization_mcp.services.vm.base import VMService
@@ -242,6 +245,7 @@ class TestMCPToolsExecution:
 class TestAsyncWrapperExecution:
     """Test async wrapper functionality."""
 
+    @requires_vbox
     def test_async_wrapper_module(self):
         """Test async wrapper module."""
         import virtualization_mcp.async_wrapper as async_wrap

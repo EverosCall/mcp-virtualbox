@@ -4,6 +4,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
+from conftest import requires_vbox
+
 from virtualization_mcp.services.cloud_init import create_cloud_init_iso, generate_cloud_init_config
 from virtualization_mcp.tools.ui.prefab_tools import (
     show_hypervisor_health_card,
@@ -20,6 +22,7 @@ async def test_prefab_vm_card():
     assert "data" in res
 
 
+@requires_vbox
 @pytest.mark.asyncio
 async def test_prefab_hypervisor_health_card():
     res = await show_hypervisor_health_card()

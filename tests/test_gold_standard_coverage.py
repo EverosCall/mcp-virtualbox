@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from conftest import requires_vbox
+
 
 class TestCoreModules:
     """Test core module initialization and basic functionality."""
@@ -25,6 +27,7 @@ class TestCoreModules:
         settings = BaseSettings()
         assert settings is not None
 
+    @requires_vbox
     def test_async_wrapper(self):
         """Test async wrapper module."""
         import virtualization_mcp.async_wrapper as async_wrap
@@ -195,6 +198,7 @@ class TestUtilityFunctions:
 class TestVBoxModules:
     """Test VBox-specific modules."""
 
+    @requires_vbox
     def test_vbox_manager_init(self):
         """Test VBoxManager initialization."""
         from virtualization_mcp.vbox.compat_adapter import VBoxManager

@@ -8,6 +8,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
+from conftest import requires_vbox
+
 logger = logging.getLogger(__name__)
 
 
@@ -120,6 +122,7 @@ class TestUtilityModules:
 
         assert exceptions is not None
 
+    @requires_vbox
     def test_async_wrapper_import(self):
         """Test async_wrapper.py can be imported."""
         import virtualization_mcp.async_wrapper as async_wrapper
@@ -145,6 +148,7 @@ class TestQuickExecution:
         exception_types = [attr for attr in dir(exceptions) if "Error" in attr or "Exception" in attr]
         assert len(exception_types) > 0
 
+    @requires_vbox
     def test_async_wrapper_functions(self):
         """Test async_wrapper functions."""
         import virtualization_mcp.async_wrapper as async_wrapper

@@ -70,6 +70,22 @@ def vbox_available() -> bool:
 requires_vbox = pytest.mark.skipif(not vbox_available(), reason="VirtualBox not installed")
 
 
+def windows_sandbox_available() -> bool:
+    """Check if Windows Sandbox is installed on this system."""
+    import shutil
+    from pathlib import Path
+
+    return bool(
+        shutil.which("WindowsSandbox.exe")
+        or Path(r"C:\Windows\System32\WindowsSandbox.exe").exists()
+    )
+
+
+requires_windows_sandbox = pytest.mark.skipif(
+    not windows_sandbox_available(), reason="Windows Sandbox not installed"
+)
+
+
 @pytest.fixture
 def real_vbox():
     """Real VBoxManager (requires VBoxManage). Skip if not available."""

@@ -9,6 +9,8 @@ from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
 
+from conftest import requires_vbox
+
 
 # Test VM Tools Execution
 class TestVMToolsExecution:
@@ -110,6 +112,7 @@ class TestUtilsExecution:
 class TestVBoxComponentsExecution:
     """Test VBox component execution."""
 
+    @requires_vbox
     def test_compat_adapter_creation(self):
         """Test VBoxManager can be created."""
         from virtualization_mcp.vbox.compat_adapter import VBoxManager

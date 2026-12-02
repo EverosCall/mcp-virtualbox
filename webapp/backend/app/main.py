@@ -3544,11 +3544,11 @@ class FleetInstallRequest(BaseModel):
 @app.post("/api/v1/fleet/install-script")
 async def fleet_install_script(request: FleetInstallRequest):
     """Generate a PowerShell script that clones and installs selected fleet repos."""
-    if not os.path.exists(REGISTRY_PATH):
-        raise HTTPException(status_code=500, detail="Registry not found")
-
-    with open(REGISTRY_PATH, encoding="utf-8") as f:
-        registry = json.load(f)
+    if REGISTRY_PATH and os.path.exists(REGISTRY_PATH):
+        with open(REGISTRY_PATH, encoding="utf-8") as f:
+            registry = json.load(f)
+    else:
+        registry = {"webapps": []}
 
     webapps = registry.get("webapps", [])
     selected = [w for w in webapps if w.get("id") in request.repos]
@@ -6086,12 +6086,6 @@ async def check_vm_ssh(name: str):
 @app.websocket("/api/v1/vms/{name}/ssh")
 async def vm_ssh_websocket(websocket: WebSocket, name: str):
     """Interactive SSH terminal over WebSocket using a local PTY."""
-    import fcntl
-    import pty
-    import struct
-    import subprocess as _sub
-    import termios
-
     if not _is_ws_origin_allowed(websocket.headers, origins):
         await websocket.close(code=4403)
         return
@@ -6102,6 +6096,18 @@ async def vm_ssh_websocket(websocket: WebSocket, name: str):
     if not ok:
         await websocket.close(code=4401)
         return
+
+    if sys.platform == "win32":
+        await websocket.accept()
+        await websocket.send_text("PTY SSH terminal is not supported on Windows hosts.\r\n")
+        await websocket.close()
+        return
+
+    import fcntl
+    import pty
+    import struct
+    import subprocess as _sub
+    import termios
 
     await websocket.accept()
     try:

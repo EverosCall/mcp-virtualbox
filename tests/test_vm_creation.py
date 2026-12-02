@@ -4,9 +4,11 @@ Test VM creation with the compatibility adapter.
 
 import unittest
 
+from conftest import requires_vbox
 from virtualization_mcp.vbox.compat_adapter import VBoxManager
 
 
+@requires_vbox
 class TestVMCreation(unittest.TestCase):
     def setUp(self):
         """Set up the test environment."""

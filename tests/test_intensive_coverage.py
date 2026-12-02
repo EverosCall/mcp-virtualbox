@@ -11,6 +11,8 @@ from unittest.mock import AsyncMock, MagicMock, Mock, patch
 
 import pytest
 
+from conftest import requires_vbox
+
 logger = logging.getLogger(__name__)
 
 
@@ -160,6 +162,7 @@ class TestTemplateManagerMethods:
 class TestVMServiceMethods:
     """Test VMService methods."""
 
+    @requires_vbox
     def test_vm_service_init(self):
         """Test VMService initialization."""
         from virtualization_mcp.services.vm import VMService

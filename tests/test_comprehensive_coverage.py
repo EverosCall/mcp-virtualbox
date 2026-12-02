@@ -6,6 +6,8 @@ This test file focuses on testing currently uncovered modules, especially portma
 
 import pytest
 
+from conftest import requires_vbox
+
 
 # Test Config Module
 class TestConfig:
@@ -17,6 +19,7 @@ class TestConfig:
 
         assert settings is not None
 
+    @requires_vbox
     def test_get_vbox_manage_path(self):
         """Test VBoxManage path detection."""
         from virtualization_mcp.config import get_vbox_manage_path

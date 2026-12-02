@@ -16,6 +16,8 @@ from unittest.mock import patch
 
 import pytest
 
+from conftest import requires_vbox, requires_windows_sandbox
+
 
 class TestLoggingUtils:
     """Test logging utilities module."""
@@ -259,6 +261,7 @@ class TestVMStatus:
         state = parse_vm_state("paused")
         assert state is not None
 
+    @requires_vbox
     def test_is_vm_running(self):
         """Test is_vm_running checks state."""
         from virtualization_mcp.utils.vm_status import is_vm_running
@@ -291,6 +294,7 @@ class TestVMStatus:
         assert result is not None or result == 0
 
 
+@requires_windows_sandbox
 class TestWindowsSandboxHelper:
     """Test Windows Sandbox helper utilities."""
 

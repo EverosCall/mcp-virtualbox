@@ -16,10 +16,16 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "webapp", "back
 
 
 @pytest.fixture(scope="module")
-def client():
+def client(tmp_path_factory):
+    auth_file = tmp_path_factory.mktemp("chat_auth") / "auth.json"
+    os.environ["VM_AUTH_FILE"] = str(auth_file)
+    os.environ["VM_AUTH_PASSWORD"] = "TestChatPass123!"  # noqa: S105
     import main as webapp
 
-    yield TestClient(webapp.app)
+    with TestClient(webapp.app) as tc:
+        r = tc.post("/api/v1/auth/login", json={"username": "admin", "password": "TestChatPass123!"})
+        assert r.status_code == 200
+        yield tc
 
 
 class TestSkillSurface:
