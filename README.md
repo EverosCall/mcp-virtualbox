@@ -2,6 +2,8 @@
 
 Serveur **FastMCP 3.2+** et interface web **FastAPI + React (Vite)** pour piloter **Oracle VirtualBox** (ainsi que Hyper-V, VMware, Libvirt/QEMU et Docker Sandbox) depuis un assistant IA (Claude Desktop, Cursor, VS Code, etc.) ou directement depuis votre navigateur.
 
+> **Origine & Crédits :** Projet initialement créé par [sandraschi/virtualization-mcp](https://github.com/sandraschi/virtualization-mcp), puis adapté et retransformé par **EverosCall** pour son utilisation personnelle.
+
 ---
 
 ## Sommaire
