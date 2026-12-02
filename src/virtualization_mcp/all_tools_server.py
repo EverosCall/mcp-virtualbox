@@ -26,14 +26,13 @@ mcp = FastMCP(
     name=settings.APP_NAME,
     version=settings.APP_VERSION,
     instructions=(
-        "VirtualBox & Hyper-V VM management, Docker sandbox execution, "
+        "Oracle VirtualBox VM management, Docker sandbox execution, "
         "snapshots, networking, and storage. "
         "Use vm_management for VM lifecycle, sandbox_management for isolated "
         "code execution, snapshot_management for save/restore points, "
         "network_management for host-only and NAT networks, "
         "storage_management for disks and controllers, "
-        "hyperv_management for Hyper-V operations (Windows only), "
-        "discovery_management to find VMs and providers, "
+        "discovery_management to find VMs, "
         "system_management for VirtualBox host info and OS types."
     ),
 )

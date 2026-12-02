@@ -9,7 +9,6 @@ Testing mode: Individual tools also available
 """
 
 import logging
-import sys
 
 from fastmcp import FastMCP
 
@@ -49,34 +48,6 @@ def register_all_portmanteau_tools(mcp: FastMCP) -> None:
 
     # Help/Status/Discovery portmanteau (consolidates app-specific help tools)
     register_info_tools_tool(mcp)
-
-    # Platform-specific portmanteau tools
-    if sys.platform == "win32":
-        try:
-            from .hyperv_management import register_hyperv_management_tool
-
-            register_hyperv_management_tool(mcp)
-            logger.info("Hyper-V management tool registered (Windows platform)")
-        except ImportError as e:
-            logger.debug(f"Hyper-V tools not available: {e}")
-
-    # VMware Workstation Pro (Windows + Linux, free since Broadcom Nov 2024)
-    try:
-        from .vmware_management import register_vmware_management_tool
-
-        register_vmware_management_tool(mcp)
-        logger.info("VMware management tool registered")
-    except Exception as e:
-        logger.debug(f"VMware tools not available: {e}")
-
-    # Libvirt / QEMU / KVM management
-    try:
-        from .libvirt_management import register_libvirt_management_tool
-
-        register_libvirt_management_tool(mcp)
-        logger.info("Libvirt management tool registered")
-    except Exception as e:
-        logger.debug(f"Libvirt tools not available: {e}")
 
     logger.info("All portmanteau tools registered successfully")
 

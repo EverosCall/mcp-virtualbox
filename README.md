@@ -1,6 +1,6 @@
 # virtualization-mcp (`mcp-virtualbox`)
 
-Serveur **FastMCP 3.2+** et interface web **FastAPI + React (Vite)** pour piloter **Oracle VirtualBox** (ainsi que Hyper-V, VMware, Libvirt/QEMU et Docker Sandbox) depuis un assistant IA (Claude Desktop, Cursor, VS Code, etc.) ou directement depuis votre navigateur.
+Serveur **FastMCP 3.2+** et interface web **FastAPI + React (Vite)** dédié au pilotage d'**Oracle VirtualBox** (VMs, snapshots, réseaux, disques, ISOs et console hybride SSH/noVNC) depuis un assistant IA (Claude Desktop, Cursor, VS Code, etc.) ou directement depuis votre navigateur.
 
 > **Origine & Crédits :** Projet initialement créé par [sandraschi/virtualization-mcp](https://github.com/sandraschi/virtualization-mcp), puis adapté et retransformé par **EverosCall** pour son utilisation personnelle.
 
@@ -34,7 +34,7 @@ Serveur **FastMCP 3.2+** et interface web **FastAPI + React (Vite)** pour pilote
 - **Cycle de vie complet des VMs** : création (avec templates `ubuntu-dev`, `minimal-linux`, `win11-pro`, `test-template`), démarrage, arrêt, redémarrage, pause, clonage et suppression.
 - **Snapshots** : création, restauration, liste et suppression de points de sauvegarde.
 - **Réseau & Stockage** : gestion des modes `NAT`, `bridged`, `host-only` et `intnet`, redirections de ports, contrôleurs de stockage et disques `.vdi`/`.vmdk`.
-- **Multi-hyperviseurs & Sandbox** : support natif de **VirtualBox**, **Hyper-V** (Windows), **VMware Workstation**, **Libvirt/QEMU/KVM** et **Docker Sandbox** pour l'exécution isolée.
+- **Exécution isolée (Sandbox)** : support optionnel de **Docker Sandbox** pour l'exécution de code isolée.
 - **Interface Web moderne** : tableau de bord React/Vite + API FastAPI avec classement par projets, téléchargement asynchrone d'ISOs et **console hybride** (terminal SSH interactif via WebSocket avec bascule automatique vers **noVNC**).
 - **Double transport MCP** : `stdio` (par défaut pour Claude Desktop / Cursor) et `http` (`MCP_TRANSPORT=http`).
 
@@ -278,11 +278,8 @@ Le serveur expose des outils consolidés (*portmanteau pattern* avec paramètre 
 | `network_management` | Gérer les réseaux Host-Only, NAT, ponts et redirections de ports |
 | `storage_management` | Gérer les contrôleurs de stockage, disques virtuels et lecteurs optiques/ISO |
 | `system_management` | Informations hôte VirtualBox, version et types d'OS supportés |
-| `discovery_management` | Découvrir les VMs, fournisseurs disponibles et aide contextuelle |
+| `discovery_management` | Découvrir les VMs et l'aide contextuelle |
 | `sandbox_management` | Exécution de code isolée via Docker Sandbox |
-| `hyperv_management` | Gestion des VMs Hyper-V *(Windows uniquement)* |
-| `vmware_management` | Gestion des VMs VMware Workstation |
-| `libvirt_management` | Gestion des VMs Libvirt / QEMU / KVM |
 | `virtualization_shutdown` | Arrêt propre du serveur MCP |
 
 ---

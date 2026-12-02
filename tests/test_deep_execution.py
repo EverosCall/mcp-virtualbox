@@ -7,7 +7,6 @@ Tests that run real function logic with comprehensive mocking.
 from unittest.mock import MagicMock, patch
 
 import pytest
-
 from conftest import requires_vbox
 
 

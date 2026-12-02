@@ -7,7 +7,6 @@ import logging
 from unittest.mock import MagicMock, patch
 
 import pytest
-
 from conftest import requires_vbox
 
 logger = logging.getLogger(__name__)

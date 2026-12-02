@@ -5,6 +5,7 @@ Test VM creation with the compatibility adapter.
 import unittest
 
 from conftest import requires_vbox
+
 from virtualization_mcp.vbox.compat_adapter import VBoxManager
 
 

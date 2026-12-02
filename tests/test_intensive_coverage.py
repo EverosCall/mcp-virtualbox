@@ -10,7 +10,6 @@ from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, Mock, patch
 
 import pytest
-
 from conftest import requires_vbox
 
 logger = logging.getLogger(__name__)

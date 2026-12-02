@@ -3,7 +3,6 @@
 from unittest.mock import MagicMock, patch
 
 import pytest
-
 from conftest import requires_vbox
 
 from virtualization_mcp.services.cloud_init import create_cloud_init_iso, generate_cloud_init_config
